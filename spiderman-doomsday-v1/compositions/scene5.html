@@ -1,0 +1,250 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Barlow Condensed';
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src: url('assets/fonts/barlow-condensed-normal-900-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Barlow Condensed';
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src: url('assets/fonts/barlow-condensed-normal-900-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-700-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-700-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0B0F14;
+    }
+
+    .s5-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    .s5-hood-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 410px;
+    }
+
+    .s5-dart-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 360px 880px;
+    }
+
+    .s5-tag-pos {
+      position: absolute;
+      left: 120px;
+      top: 306px;
+    }
+
+    .s5-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      background: #141C26;
+      border: 2px solid #2FA37A;
+      color: #2FA37A;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .s5-center-ring {
+      position: absolute;
+      left: 295px;
+      top: 485px;
+      width: 310px;
+      height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+    }
+
+    .s5-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 310px;
+      height: 310px;
+    }
+
+    .s5-ring-text {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 62px;
+      line-height: 0.94;
+      letter-spacing: 0.03em;
+      color: #F4C95D;
+      padding-top: 0.06em;
+      text-transform: uppercase;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene5" data-width="1080" data-height="1920">
+    <!-- División diagonal de encuadre (fondo geométrico acero) -->
+    <svg class="s5-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+      <!-- Mitad superior (tinte acero-verde) -->
+      <polygon points="0,0 1080,0 1080,310 0,970" fill="#0F1B1A" />
+      <!-- Mitad inferior (tinte acero-carmesí) -->
+      <polygon points="0,970 1080,310 1080,1920 0,1920" fill="#181016" />
+      <!-- Espina vertical -->
+      <line x1="92" y1="270" x2="92" y2="1280" stroke="#9AA8BA" stroke-opacity="0.22" stroke-width="2" />
+      <rect x="86" y="616" width="12" height="48" fill="#F4C95D" />
+    </svg>
+
+    <!-- Forma angular abstracta superior: silueta de capucha geométrica (#2FA37A, cero armadura/rostro) -->
+    <div id="s5-hood" class="s5-hood-wrap" data-layout-ignore>
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920">
+        <!-- Planos angulares de hombros -->
+        <polygon points="285,485 415,390 670,390 830,500 725,520 390,520" fill="#141C26" stroke="#2FA37A" stroke-width="3" />
+        <!-- Capucha geométrica minimalista -->
+        <polygon points="540,185 685,360 632,492 448,492 395,360" fill="#2FA37A" fill-opacity="0.22" stroke="#2FA37A" stroke-width="5" />
+        <!-- Vacío angular interior (sin rostro ni máscara) -->
+        <polygon points="540,248 628,370 595,468 485,468 452,370" fill="#0B0F14" stroke="#2FA37A" stroke-opacity="0.5" stroke-width="2" />
+        <!-- Faceta diagonal de iluminación -->
+        <polygon points="540,185 685,360 628,370 540,248" fill="#2FA37A" fill-opacity="0.48" />
+        <!-- Línea geométrica vertical sutil -->
+        <line x1="540" y1="120" x2="540" y2="248" stroke="#2FA37A" stroke-opacity="0.45" stroke-width="2" />
+      </svg>
+    </div>
+
+    <!-- Vector ágil ascendente inferior (#E54353) + líneas de tensión convergiendo al centro -->
+    <div id="s5-dart" class="s5-dart-wrap" data-layout-ignore>
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920">
+        <!-- Líneas de velocidad / tensión -->
+        <line x1="150" y1="1120" x2="430" y2="660" stroke="#E54353" stroke-opacity="0.42" stroke-width="3" />
+        <line x1="255" y1="1160" x2="455" y2="665" stroke="#F1F5F9" stroke-opacity="0.38" stroke-width="2.5" />
+        <line x1="365" y1="1120" x2="478" y2="670" stroke="#E54353" stroke-opacity="0.65" stroke-width="4" />
+        <!-- Vector geométrico ascendente -->
+        <polygon points="432,676 286,938 358,906 420,972" fill="#E54353" />
+        <polygon points="432,676 358,906 420,972" fill="#F1F5F9" fill-opacity="0.28" />
+        <polygon points="432,676 392,756 364,742" fill="#F4C95D" />
+      </svg>
+    </div>
+
+    <!-- Eje diagonal principal dividiendo el encuadre -->
+    <svg id="s5-axis" class="s5-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+      <line x1="0" y1="970" x2="1080" y2="310" stroke="#F1F5F9" stroke-width="5" />
+      <line x1="0" y1="980" x2="1080" y2="320" stroke="#E54353" stroke-opacity="0.72" stroke-width="3" />
+      <line x1="0" y1="960" x2="1080" y2="300" stroke="#2FA37A" stroke-opacity="0.72" stroke-width="3" />
+    </svg>
+
+    <div id="s5-tag" class="s5-tag-pos">
+      <div class="s5-tag">CHOCAN EN UN EJE</div>
+    </div>
+
+    <!-- Anillo central de convergencia con ALIADO CLAVE (#F4C95D) -->
+    <div id="s5-center-ring" class="s5-center-ring">
+      <svg id="s5-ring-svg" class="s5-ring-svg" viewBox="0 0 310 310" data-layout-ignore>
+        <circle cx="155" cy="155" r="146" fill="none" stroke="#F1F5F9" stroke-opacity="0.5" stroke-width="3" stroke-dasharray="44 16" />
+        <circle cx="155" cy="155" r="130" fill="#141C26" stroke="#F4C95D" stroke-width="7" />
+        <circle cx="155" cy="155" r="112" fill="none" stroke="#E54353" stroke-opacity="0.45" stroke-width="2" />
+      </svg>
+      <div id="s5-ring-text" class="s5-ring-text">ALIADO<br />CLAVE</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Entrada inmediata del eje diagonal cortando el encuadre
+    tl.fromTo(
+      "#s5-axis",
+      { opacity: 0, x: -60, y: 36 },
+      { opacity: 1, x: 0, y: 0, duration: 0.24, ease: "expo.out" },
+      0
+    );
+
+    tl.fromTo(
+      "#s5-tag",
+      { opacity: 0, x: -16 },
+      { opacity: 1, x: 0, duration: 0.24, ease: "expo.out" },
+      0.04
+    );
+
+    // Silueta geométrica superior desciende con peso
+    tl.fromTo(
+      "#s5-hood",
+      { opacity: 0, y: -55, scale: 1.06 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.56, ease: "expo.out" },
+      0.04
+    );
+
+    // Vector ágil inferior sube con velocidad hacia el centro
+    tl.fromTo(
+      "#s5-dart",
+      { opacity: 0, x: -90, y: 120, scale: 0.86 },
+      { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.5, ease: "power4.out" },
+      0.14
+    );
+
+    // Anillo central converge en el punto de choque
+    tl.fromTo(
+      "#s5-center-ring",
+      { opacity: 0, scale: 0.35 },
+      { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.4)" },
+      0.34
+    );
+    tl.fromTo(
+      "#s5-ring-svg",
+      { rotation: -45, transformOrigin: "155px 155px" },
+      { rotation: 40, duration: 1.4, ease: "none" },
+      0.34
+    );
+
+    // Golpe "ALIADO CLAVE" (global 12.06 s = local 0.94 s)
+    tl.fromTo(
+      "#s5-ring-text",
+      { opacity: 0, scale: 1.32 },
+      { opacity: 1, scale: 1, duration: 0.24, ease: "expo.out" },
+      0.86
+    );
+    tl.to("#s5-center-ring", { scale: 1.08, duration: 0.14, ease: "power4.out" }, 0.88);
+    tl.to("#s5-center-ring", { scale: 1, duration: 0.32, ease: "expo.out" }, 1.02);
+
+    // Salida preparando morph hacia globo de comentario en scene6 (1.60 -> 1.76 s)
+    tl.to(["#s5-hood", "#s5-dart", "#s5-axis", "#s5-tag"], { opacity: 0, duration: 0.16, ease: "power2.in" }, 1.6);
+    tl.to("#s5-ring-text", { opacity: 0, duration: 0.12, ease: "power2.in" }, 1.6);
+    tl.to("#s5-center-ring", { scale: 0.52, y: -210, duration: 0.18, ease: "power3.in" }, 1.6);
+
+    window.__timelines["scene5"] = tl;
+  </script>
+</template>

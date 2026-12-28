@@ -1,0 +1,471 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Barlow Condensed';
+      font-style: italic;
+      font-weight: 900;
+      font-display: block;
+      src: url('assets/fonts/barlow-condensed-italic-900-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Barlow Condensed';
+      font-style: italic;
+      font-weight: 900;
+      font-display: block;
+      src: url('assets/fonts/barlow-condensed-italic-900-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 600;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-600-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 600;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-600-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-700-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-700-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 46% 36%, #1B2736 0%, #111822 48%, #0B0F14 100%);
+    }
+
+    .s1-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .s1-grid-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    .s1-rings-wrap {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 495px 620px;
+    }
+
+    .s1-silhouette-wrap {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 590px;
+    }
+
+    .s1-badge-pos {
+      position: absolute;
+      left: 120px;
+      top: 306px;
+    }
+
+    .s1-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 22px;
+      background: #E54353;
+      color: #0B0F14;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    }
+
+    .s1-badge-dot {
+      width: 10px;
+      height: 10px;
+      background: #0B0F14;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .s1-headline-pos {
+      position: absolute;
+      left: 120px;
+      top: 382px;
+      width: 660px;
+    }
+
+    .s1-headline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 132px;
+      line-height: 0.96;
+      letter-spacing: 0.01em;
+      color: #F1F5F9;
+      padding-top: 0.1em;
+      text-shadow: 0 8px 28px rgba(11, 15, 20, 0.72);
+    }
+
+    .s1-kicker-pos {
+      position: absolute;
+      left: 120px;
+      top: 536px;
+      width: 520px;
+    }
+
+    .s1-kicker {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 600;
+      font-size: 28px;
+      letter-spacing: 0.12em;
+      color: #9AA8BA;
+      text-transform: uppercase;
+    }
+
+    .s1-slash-wrap {
+      position: absolute;
+      left: -120px;
+      top: 720px;
+      width: 1320px;
+      height: 220px;
+      transform-origin: center center;
+      pointer-events: none;
+    }
+
+    .s1-doomsday-pos {
+      position: absolute;
+      left: 120px;
+      top: 760px;
+      width: 660px;
+    }
+
+    .s1-doomsday-box {
+      display: inline-block;
+      background: rgba(20, 28, 38, 0.92);
+      border-left: 10px solid #2FA37A;
+      border-top: 2px solid rgba(47, 163, 122, 0.45);
+      border-right: 2px solid rgba(47, 163, 122, 0.25);
+      border-bottom: 2px solid rgba(47, 163, 122, 0.45);
+      padding: 12px 28px 14px 26px;
+      box-shadow: 0 18px 46px rgba(11, 15, 20, 0.8);
+      transform-origin: left center;
+    }
+
+    .s1-doomsday-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 112px;
+      line-height: 0.94;
+      color: #2FA37A;
+      letter-spacing: 0.02em;
+      padding-top: 0.08em;
+      white-space: nowrap;
+    }
+
+    .s1-doomsday-sub {
+      margin-top: 6px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 600;
+      font-size: 28px;
+      letter-spacing: 0.14em;
+      color: #F1F5F9;
+      text-transform: uppercase;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene1" data-width="1080" data-height="1920">
+    <!-- Retícula arquitectónica sutil y marcos decorativos (visible desde t=0) -->
+    <svg class="s1-grid-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <pattern id="s1Grid" width="72" height="72" patternUnits="userSpaceOnUse">
+          <path d="M 72 0 L 0 0 0 72" fill="none" stroke="#9AA8BA" stroke-opacity="0.06" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#s1Grid)" />
+      <!-- Espina vertical editorial -->
+      <line x1="92" y1="270" x2="92" y2="1280" stroke="#9AA8BA" stroke-opacity="0.24" stroke-width="2" />
+      <rect x="86" y="306" width="12" height="44" fill="#E54353" />
+      <rect x="88" y="760" width="8" height="32" fill="#2FA37A" />
+      <!-- Líneas diagonales de tensión de fondo -->
+      <line x1="0" y1="210" x2="1080" y2="830" stroke="#E54353" stroke-opacity="0.16" stroke-width="2" />
+      <line x1="1080" y1="140" x2="0" y2="1010" stroke="#2FA37A" stroke-opacity="0.15" stroke-width="2" />
+      <line x1="180" y1="0" x2="980" y2="1920" stroke="#9AA8BA" stroke-opacity="0.06" stroke-width="1.5" />
+    </svg>
+
+    <!-- Anillos concéntricos fracturados (SVG) -->
+    <div id="s1-rings" class="s1-rings-wrap" data-layout-ignore>
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920">
+        <!-- Anillo exterior acero -->
+        <circle
+          cx="495"
+          cy="620"
+          r="355"
+          fill="none"
+          stroke="#9AA8BA"
+          stroke-opacity="0.22"
+          stroke-width="2"
+          stroke-dasharray="48 22 14 22"
+        />
+        <!-- Anillo fracturado acento primario (#E54353) -->
+        <circle
+          id="s1-arc-red"
+          cx="495"
+          cy="620"
+          r="292"
+          fill="none"
+          stroke="#E54353"
+          stroke-opacity="0.88"
+          stroke-width="9"
+          stroke-dasharray="280 95 160 120 110 140"
+          stroke-linecap="square"
+        />
+        <!-- Anillo fracturado acento secundario (#2FA37A) -->
+        <circle
+          id="s1-arc-teal"
+          cx="495"
+          cy="620"
+          r="236"
+          fill="none"
+          stroke="#2FA37A"
+          stroke-opacity="0.82"
+          stroke-width="5"
+          stroke-dasharray="190 70 110 90 140 80"
+          stroke-linecap="square"
+        />
+        <!-- Núcleo geométrico interior -->
+        <circle
+          cx="495"
+          cy="620"
+          r="174"
+          fill="none"
+          stroke="#F1F5F9"
+          stroke-opacity="0.14"
+          stroke-width="2"
+        />
+        <!-- Grietas / líneas radiales de fractura -->
+        <line x1="742" y1="372" x2="825" y2="288" stroke="#E54353" stroke-width="3" stroke-opacity="0.7" />
+        <line x1="255" y1="860" x2="180" y2="935" stroke="#2FA37A" stroke-width="3" stroke-opacity="0.65" />
+        <polygon points="810,590 834,606 810,622" fill="#E54353" fill-opacity="0.8" />
+        <polygon points="184,604 160,620 184,636" fill="#2FA37A" fill-opacity="0.8" />
+      </svg>
+    </div>
+
+    <!-- Silueta angular acrobática suspendida (100% abstracta, cero emblemas/copyright) -->
+    <div id="s1-silhouette" class="s1-silhouette-wrap" data-layout-ignore>
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920">
+        <!-- Cables diagonales de tensión -->
+        <line x1="650" y1="0" x2="604" y2="495" stroke="#F1F5F9" stroke-opacity="0.62" stroke-width="2.5" />
+        <line x1="1080" y1="220" x2="660" y2="578" stroke="#E54353" stroke-opacity="0.72" stroke-width="2.5" />
+        <line x1="400" y1="0" x2="545" y2="518" stroke="#9AA8BA" stroke-opacity="0.34" stroke-width="1.5" stroke-dasharray="10 10" />
+        <line x1="1080" y1="730" x2="618" y2="635" stroke="#2FA37A" stroke-opacity="0.48" stroke-width="2" />
+
+        <!-- Figura geométrica abstracta en pose acrobática suspendida -->
+        <g transform="translate(595, 575) rotate(-14)">
+          <!-- Sombra dura desplazada -->
+          <g transform="translate(12, 16)" opacity="0.55">
+            <polygon points="-24,-84 18,-72 6,-30 -32,-42" fill="#0B0F14" />
+            <polygon points="-32,-38 36,-24 44,58 -16,66" fill="#0B0F14" />
+            <polygon points="34,-20 96,-48 106,-28 42,6" fill="#0B0F14" />
+            <polygon points="-28,-32 -98,18 -84,36 -14,-8" fill="#0B0F14" />
+            <polygon points="-14,62 -66,144 -42,158 10,76" fill="#0B0F14" />
+            <polygon points="38,56 98,118 76,136 18,74" fill="#0B0F14" />
+          </g>
+          <!-- Cabeza facetada abstracta (rombo) -->
+          <polygon points="-24,-88 18,-76 6,-32 -32,-44" fill="#F1F5F9" />
+          <polygon points="18,-76 6,-32 -12,-58" fill="#9AA8BA" />
+          <!-- Torso angular (dos facetas de acero + borde carmesí) -->
+          <polygon points="-32,-38 36,-24 44,58 -16,66" fill="#141C26" stroke="#E54353" stroke-width="4" />
+          <polygon points="-32,-38 36,-24 4,24 -16,66" fill="#E54353" fill-opacity="0.92" />
+          <!-- Brazo derecho ascendente (sujeta cable) -->
+          <polygon points="34,-22 98,-56 108,-36 42,4" fill="#F1F5F9" />
+          <!-- Brazo izquierdo en contrapeso -->
+          <polygon points="-28,-32 -102,22 -86,40 -14,-6" fill="#2FA37A" />
+          <!-- Pierna izquierda flexionada -->
+          <polygon points="-14,62 -68,142 -42,158 12,78" fill="#F1F5F9" />
+          <polygon points="-68,142 -28,194 -8,180 -42,158" fill="#E54353" />
+          <!-- Pierna derecha en impulso -->
+          <polygon points="38,56 102,118 78,136 16,74" fill="#9AA8BA" />
+          <polygon points="102,118 76,178 56,168 78,136" fill="#2FA37A" />
+          <!-- Nodos de anclaje geométricos -->
+          <rect x="92" y="-58" width="14" height="14" fill="#F4C95D" transform="rotate(45 99 -51)" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Badge visible desde Frame 0 -->
+    <div id="s1-badge-wrap" class="s1-badge-pos">
+      <div class="s1-badge">
+        <span class="s1-badge-dot"></span>
+        <span>ESCENARIO HIPOTÉTICO</span>
+      </div>
+    </div>
+
+    <!-- Titular visible desde Frame 0 -->
+    <div id="s1-headline-wrap" class="s1-headline-pos">
+      <div class="s1-headline">¿Y SI...</div>
+    </div>
+
+    <div id="s1-kicker-wrap" class="s1-kicker-pos">
+      <div class="s1-kicker">UN REGRESO IMPOSIBLE</div>
+    </div>
+
+    <!-- Destello geométrico de línea diagonal (micro-golpe 2.28 s) -->
+    <div id="s1-slash" class="s1-slash-wrap" data-layout-ignore>
+      <svg viewBox="0 0 1320 220" width="1320" height="220">
+        <polygon points="0,152 1320,38 1320,76 0,190" fill="#2FA37A" fill-opacity="0.28" />
+        <line x1="0" y1="152" x2="1320" y2="38" stroke="#2FA37A" stroke-width="6" />
+        <line x1="0" y1="190" x2="1320" y2="76" stroke="#F1F5F9" stroke-opacity="0.85" stroke-width="2.5" />
+      </svg>
+    </div>
+
+    <!-- Bloque DOOMSDAY? (entra con micro-golpe en 2.28 s) -->
+    <div id="s1-doomsday-wrap" class="s1-doomsday-pos">
+      <div id="s1-doomsday-box" class="s1-doomsday-box">
+        <div class="s1-doomsday-text">DOOMSDAY?</div>
+        <div class="s1-doomsday-sub">¿Y SI SE CRUZA?</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Frame 0 NUNCA negro ni vacío: el gancho ya está visible y nítido en t=0.00
+    tl.fromTo(
+      "#s1-badge-wrap",
+      { opacity: 1, x: 0 },
+      { opacity: 1, x: 0, duration: 0.01 },
+      0
+    );
+    tl.fromTo(
+      "#s1-headline-wrap",
+      { opacity: 1, scale: 1 },
+      { opacity: 1, scale: 1, duration: 0.01 },
+      0
+    );
+    tl.fromTo(
+      "#s1-kicker-wrap",
+      { opacity: 0.9, x: -12 },
+      { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" },
+      0.06
+    );
+
+    // Anillos concéntricos con rotación arquitectónica continua (finita)
+    tl.fromTo(
+      "#s1-arc-red",
+      { rotation: 0, transformOrigin: "495px 620px" },
+      { rotation: 54, duration: 3.6, ease: "none" },
+      0
+    );
+    tl.fromTo(
+      "#s1-arc-teal",
+      { rotation: 0, transformOrigin: "495px 620px" },
+      { rotation: -68, duration: 3.6, ease: "none" },
+      0
+    );
+
+    // Silueta acrobática con leve balanceo mecánico suspendido
+    tl.fromTo(
+      "#s1-silhouette",
+      { y: -14, rotation: -1.5, opacity: 1 },
+      { y: 12, rotation: 1.5, opacity: 1, duration: 2.2, ease: "power2.inOut" },
+      0
+    );
+
+    // Ocultar slash y bloque DOOMSDAY? antes del golpe cinético en 2.28 s
+    tl.set("#s1-slash", { opacity: 0, x: -240, scaleY: 0.4 }, 0);
+    tl.set("#s1-doomsday-wrap", { opacity: 0 }, 0);
+    tl.set("#s1-doomsday-box", { scale: 1.24, x: -34 }, 0);
+
+    // Micro-golpe cinético en 2.28 s (cuando dice "Avengers: Doomsday?")
+    tl.fromTo(
+      "#s1-rings",
+      { scale: 1 },
+      { scale: 1.08, duration: 0.14, ease: "power4.out" },
+      2.28
+    );
+    tl.to("#s1-rings", { scale: 1.02, duration: 0.34, ease: "expo.out" }, 2.42);
+
+    tl.fromTo(
+      "#s1-silhouette",
+      { y: 12, x: 0 },
+      { y: -8, x: 18, duration: 0.18, ease: "power4.out" },
+      2.28
+    );
+    tl.to("#s1-silhouette", { x: 8, y: -2, duration: 0.45, ease: "expo.out" }, 2.46);
+
+    tl.fromTo(
+      "#s1-slash",
+      { opacity: 0, x: -260, scaleY: 0.3 },
+      { opacity: 1, x: 0, scaleY: 1.15, duration: 0.18, ease: "power4.out" },
+      2.26
+    );
+    tl.to(
+      "#s1-slash",
+      { opacity: 0, x: 220, scaleY: 0.4, duration: 0.38, ease: "power2.in" },
+      2.46
+    );
+
+    tl.fromTo(
+      "#s1-doomsday-wrap",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.08, ease: "none" },
+      2.28
+    );
+    tl.fromTo(
+      "#s1-doomsday-box",
+      { scale: 1.24, x: -34 },
+      { scale: 1, x: 0, duration: 0.3, ease: "expo.out" },
+      2.28
+    );
+
+    // Salida limpia justo antes de 3.65 s
+    tl.to(
+      ["#s1-badge-wrap", "#s1-headline-wrap", "#s1-kicker-wrap", "#s1-doomsday-wrap"],
+      { opacity: 0, x: -26, duration: 0.18, ease: "power3.in" },
+      3.43
+    );
+    tl.to(
+      "#s1-rings",
+      { scale: 1.16, opacity: 0.2, duration: 0.2, ease: "power3.in" },
+      3.43
+    );
+    tl.to(
+      "#s1-silhouette",
+      { x: 90, opacity: 0, duration: 0.2, ease: "power3.in" },
+      3.43
+    );
+
+    window.__timelines["scene1"] = tl;
+  </script>
+</template>

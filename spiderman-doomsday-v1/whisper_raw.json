@@ -1,0 +1,421 @@
+{
+  "text": " Y si el Spiderman de Andrew Garfield saliera en Avengers, DOOMSTHA, es teoría, pero encaja. Su pérdida aportaría peso emocional. Además, suma agilidad y experiencia entre realidades. Frente a DOOM, sería clave. ¿Lo quieres de vuelta? Comenta y siga The Rock Protocol.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 5.2,
+      "text": " Y si el Spiderman de Andrew Garfield saliera en Avengers, DOOMSTHA, es teoría, pero encaja.",
+      "tokens": [
+        50364,
+        398,
+        1511,
+        806,
+        1738,
+        47811,
+        368,
+        10110,
+        7995,
+        7610,
+        1845,
+        10609,
+        465,
+        25430,
+        11,
+        413,
+        26345,
+        6840,
+        4983,
+        11,
+        785,
+        40238,
+        2686,
+        11,
+        4768,
+        28934,
+        2938,
+        13,
+        50628
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.309203949841586,
+      "compression_ratio": 1.30622009569378,
+      "no_speech_prob": 0.03153889998793602,
+      "words": [
+        {
+          "word": " Y",
+          "start": 0.0,
+          "end": 0.14,
+          "probability": 0.5591797232627869
+        },
+        {
+          "word": " si",
+          "start": 0.14,
+          "end": 0.3,
+          "probability": 0.9851096868515015
+        },
+        {
+          "word": " el",
+          "start": 0.3,
+          "end": 0.38,
+          "probability": 0.9707921147346497
+        },
+        {
+          "word": " Spiderman",
+          "start": 0.38,
+          "end": 0.78,
+          "probability": 0.6179062128067017
+        },
+        {
+          "word": " de",
+          "start": 0.78,
+          "end": 1.02,
+          "probability": 0.9862733483314514
+        },
+        {
+          "word": " Andrew",
+          "start": 1.02,
+          "end": 1.28,
+          "probability": 0.9688525199890137
+        },
+        {
+          "word": " Garfield",
+          "start": 1.28,
+          "end": 1.7,
+          "probability": 0.8781209588050842
+        },
+        {
+          "word": " saliera",
+          "start": 1.7,
+          "end": 2.16,
+          "probability": 0.9797477722167969
+        },
+        {
+          "word": " en",
+          "start": 2.16,
+          "end": 2.28,
+          "probability": 0.9812018871307373
+        },
+        {
+          "word": " Avengers,",
+          "start": 2.28,
+          "end": 2.64,
+          "probability": 0.9100168347358704
+        },
+        {
+          "word": " DOOMSTHA,",
+          "start": 3.08,
+          "end": 3.46,
+          "probability": 0.35987527295947075
+        },
+        {
+          "word": " es",
+          "start": 3.78,
+          "end": 3.98,
+          "probability": 0.9434692859649658
+        },
+        {
+          "word": " teoría,",
+          "start": 3.98,
+          "end": 4.4,
+          "probability": 0.9733276963233948
+        },
+        {
+          "word": " pero",
+          "start": 4.66,
+          "end": 4.8,
+          "probability": 0.9902278184890747
+        },
+        {
+          "word": " encaja.",
+          "start": 4.8,
+          "end": 5.2,
+          "probability": 0.9268414080142975
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 5.54,
+      "end": 7.44,
+      "text": " Su pérdida aportaría peso emocional.",
+      "tokens": [
+        50628,
+        2746,
+        280,
+        4198,
+        67,
+        2887,
+        1882,
+        477,
+        21178,
+        28149,
+        28283,
+        1966,
+        13,
+        50744
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.309203949841586,
+      "compression_ratio": 1.30622009569378,
+      "no_speech_prob": 0.03153889998793602,
+      "words": [
+        {
+          "word": " Su",
+          "start": 5.54,
+          "end": 5.68,
+          "probability": 0.9907728433609009
+        },
+        {
+          "word": " pérdida",
+          "start": 5.68,
+          "end": 6.1,
+          "probability": 0.9935657232999802
+        },
+        {
+          "word": " aportaría",
+          "start": 6.1,
+          "end": 6.6,
+          "probability": 0.9383924206097921
+        },
+        {
+          "word": " peso",
+          "start": 6.6,
+          "end": 6.88,
+          "probability": 0.9877431392669678
+        },
+        {
+          "word": " emocional.",
+          "start": 6.88,
+          "end": 7.44,
+          "probability": 0.9975346326828003
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 7.7,
+      "end": 10.82,
+      "text": " Además, suma agilidad y experiencia entre realidades.",
+      "tokens": [
+        50744,
+        34621,
+        11,
+        2408,
+        64,
+        623,
+        388,
+        4580,
+        288,
+        36489,
+        3962,
+        957,
+        10284,
+        13,
+        50916
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.309203949841586,
+      "compression_ratio": 1.30622009569378,
+      "no_speech_prob": 0.03153889998793602,
+      "words": [
+        {
+          "word": " Además,",
+          "start": 7.7,
+          "end": 8.06,
+          "probability": 0.9790937304496765
+        },
+        {
+          "word": " suma",
+          "start": 8.44,
+          "end": 8.8,
+          "probability": 0.8402746915817261
+        },
+        {
+          "word": " agilidad",
+          "start": 8.8,
+          "end": 9.24,
+          "probability": 0.9842956264813741
+        },
+        {
+          "word": " y",
+          "start": 9.24,
+          "end": 9.38,
+          "probability": 0.996567964553833
+        },
+        {
+          "word": " experiencia",
+          "start": 9.38,
+          "end": 9.94,
+          "probability": 0.9917809367179871
+        },
+        {
+          "word": " entre",
+          "start": 9.94,
+          "end": 10.2,
+          "probability": 0.9962278604507446
+        },
+        {
+          "word": " realidades.",
+          "start": 10.2,
+          "end": 10.82,
+          "probability": 0.9890254437923431
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 11.24,
+      "end": 12.74,
+      "text": " Frente a DOOM, sería clave.",
+      "tokens": [
+        50916,
+        479,
+        14772,
+        257,
+        413,
+        26345,
+        11,
+        23679,
+        596,
+        946,
+        13,
+        51008
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.309203949841586,
+      "compression_ratio": 1.30622009569378,
+      "no_speech_prob": 0.03153889998793602,
+      "words": [
+        {
+          "word": " Frente",
+          "start": 11.24,
+          "end": 11.5,
+          "probability": 0.9075210690498352
+        },
+        {
+          "word": " a",
+          "start": 11.5,
+          "end": 11.62,
+          "probability": 0.981869637966156
+        },
+        {
+          "word": " DOOM,",
+          "start": 11.62,
+          "end": 11.8,
+          "probability": 0.9329569637775421
+        },
+        {
+          "word": " sería",
+          "start": 12.1,
+          "end": 12.28,
+          "probability": 0.9496721625328064
+        },
+        {
+          "word": " clave.",
+          "start": 12.28,
+          "end": 12.74,
+          "probability": 0.9957449436187744
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 12.98,
+      "end": 15.58,
+      "text": " ¿Lo quieres de vuelta? Comenta y siga The Rock Protocol.",
+      "tokens": [
+        51008,
+        3841,
+        31645,
+        29839,
+        368,
+        41542,
+        30,
+        2432,
+        8938,
+        288,
+        4556,
+        64,
+        440,
+        6922,
+        48753,
+        13,
+        51164
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.309203949841586,
+      "compression_ratio": 1.30622009569378,
+      "no_speech_prob": 0.03153889998793602,
+      "words": [
+        {
+          "word": " ¿Lo",
+          "start": 12.98,
+          "end": 13.14,
+          "probability": 0.865202933549881
+        },
+        {
+          "word": " quieres",
+          "start": 13.14,
+          "end": 13.4,
+          "probability": 0.9932231903076172
+        },
+        {
+          "word": " de",
+          "start": 13.4,
+          "end": 13.6,
+          "probability": 0.9687746167182922
+        },
+        {
+          "word": " vuelta?",
+          "start": 13.6,
+          "end": 13.74,
+          "probability": 0.9971126317977905
+        },
+        {
+          "word": " Comenta",
+          "start": 14.2,
+          "end": 14.56,
+          "probability": 0.8719831705093384
+        },
+        {
+          "word": " y",
+          "start": 14.56,
+          "end": 14.66,
+          "probability": 0.9917056560516357
+        },
+        {
+          "word": " siga",
+          "start": 14.66,
+          "end": 14.98,
+          "probability": 0.8524549007415771
+        },
+        {
+          "word": " The",
+          "start": 14.98,
+          "end": 15.04,
+          "probability": 0.4256267249584198
+        },
+        {
+          "word": " Rock",
+          "start": 15.04,
+          "end": 15.26,
+          "probability": 0.4559395909309387
+        },
+        {
+          "word": " Protocol.",
+          "start": 15.26,
+          "end": 15.58,
+          "probability": 0.5054784417152405
+        }
+      ]
+    }
+  ],
+  "language": "es",
+  "_model": "small"
+}

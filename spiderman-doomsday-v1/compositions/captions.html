@@ -1,0 +1,211 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Barlow Condensed';
+      font-style: normal;
+      font-weight: 800;
+      font-display: block;
+      src: url('assets/fonts/barlow-condensed-normal-800-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Barlow Condensed';
+      font-style: normal;
+      font-weight: 800;
+      font-display: block;
+      src: url('assets/fonts/barlow-condensed-normal-800-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    /* Zona segura vertical estricto: x=120..780 (660px), y=1030..1210 (debajo de 840 y encima de 1248) */
+    .cap-slot {
+      position: absolute;
+      left: 120px;
+      top: 1030px;
+      width: 660px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .cap-inner {
+      display: inline-block;
+      max-width: 660px;
+      padding: 0.14em 0.3em 0.1em 0.3em;
+      background: rgba(11, 15, 20, 0.78);
+      border: 1.5px solid rgba(154, 168, 186, 0.22);
+      border-radius: 14px;
+      text-align: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 60px;
+      line-height: 1.08;
+      letter-spacing: 0.015em;
+      color: #F1F5F9;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 8px #0B0F14;
+      white-space: normal;
+      overflow-wrap: break-word;
+      box-shadow: 0 12px 28px rgba(11, 15, 20, 0.6);
+    }
+
+    .c-primary {
+      color: #F1F5F9;
+    }
+
+    .c-red {
+      color: #E54353;
+    }
+
+    .c-teal {
+      color: #2FA37A;
+    }
+
+    .c-gold {
+      color: #F4C95D;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <!-- 19 bloques exactos de subtitulos.json (0 modificaciones al texto) -->
+    <div id="cap-01" class="clip cap-slot" data-start="0" data-duration="0.3">
+      <div class="cap-inner"><span class="c-gold">¿Y</span> <span class="c-gold">si</span></div>
+    </div>
+
+    <div id="cap-02" class="clip cap-slot" data-start="0.3" data-duration="0.48">
+      <div class="cap-inner"><span class="c-primary">el</span> <span class="c-red">Spider-Man</span></div>
+    </div>
+
+    <div id="cap-03" class="clip cap-slot" data-start="0.78" data-duration="0.92">
+      <div class="cap-inner"><span class="c-primary">de</span> <span class="c-red">Andrew</span> <span class="c-red">Garfield</span></div>
+    </div>
+
+    <div id="cap-04" class="clip cap-slot" data-start="1.7" data-duration="0.58">
+      <div class="cap-inner"><span class="c-primary">saliera en</span></div>
+    </div>
+
+    <div id="cap-05" class="clip cap-slot" data-start="2.28" data-duration="1.225">
+      <div class="cap-inner"><span class="c-teal">Avengers:</span> <span class="c-teal">Doomsday?</span></div>
+    </div>
+
+    <div id="cap-06" class="clip cap-slot" data-start="3.78" data-duration="0.62">
+      <div class="cap-inner"><span class="c-primary">Es</span> <span class="c-gold">teoría,</span></div>
+    </div>
+
+    <div id="cap-07" class="clip cap-slot" data-start="4.66" data-duration="0.577">
+      <div class="cap-inner"><span class="c-primary">pero encaja.</span></div>
+    </div>
+
+    <div id="cap-08" class="clip cap-slot" data-start="5.54" data-duration="0.56">
+      <div class="cap-inner"><span class="c-primary">Su</span> <span class="c-red">pérdida</span></div>
+    </div>
+
+    <div id="cap-09" class="clip cap-slot" data-start="6.1" data-duration="0.78">
+      <div class="cap-inner"><span class="c-primary">aportaría peso</span></div>
+    </div>
+
+    <div id="cap-10" class="clip cap-slot" data-start="6.88" data-duration="0.582">
+      <div class="cap-inner"><span class="c-gold">emocional.</span></div>
+    </div>
+
+    <div id="cap-11" class="clip cap-slot" data-start="7.7" data-duration="0.667">
+      <div class="cap-inner"><span class="c-primary">Además,</span></div>
+    </div>
+
+    <div id="cap-12" class="clip cap-slot" data-start="8.44" data-duration="0.8">
+      <div class="cap-inner"><span class="c-primary">suma</span> <span class="c-red">agilidad</span></div>
+    </div>
+
+    <div id="cap-13" class="clip cap-slot" data-start="9.24" data-duration="0.7">
+      <div class="cap-inner"><span class="c-primary">y experiencia</span></div>
+    </div>
+
+    <div id="cap-14" class="clip cap-slot" data-start="9.94" data-duration="1.033">
+      <div class="cap-inner"><span class="c-primary">entre</span> <span class="c-teal">realidades.</span></div>
+    </div>
+
+    <div id="cap-15" class="clip cap-slot" data-start="11.24" data-duration="0.595">
+      <div class="cap-inner"><span class="c-primary">Frente a</span> <span class="c-teal">Doom,</span></div>
+    </div>
+
+    <div id="cap-16" class="clip cap-slot" data-start="12.059" data-duration="0.681">
+      <div class="cap-inner"><span class="c-primary">sería</span> <span class="c-gold">clave.</span></div>
+    </div>
+
+    <div id="cap-17" class="clip cap-slot" data-start="12.98" data-duration="0.973">
+      <div class="cap-inner"><span class="c-primary">¿Lo quieres de vuelta?</span></div>
+    </div>
+
+    <div id="cap-18" class="clip cap-slot" data-start="14.2" data-duration="0.78">
+      <div class="cap-inner"><span class="c-primary">Comenta y sigue a</span></div>
+    </div>
+
+    <div id="cap-19" class="clip cap-slot" data-start="14.98" data-duration="0.8">
+      <div class="cap-inner"><span class="c-gold">therogueprotocol.</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    const caps = [
+      { id: "#cap-01 .cap-inner", start: 0, dur: 0.3, instant: true },
+      { id: "#cap-02 .cap-inner", start: 0.3, dur: 0.48 },
+      { id: "#cap-03 .cap-inner", start: 0.78, dur: 0.92 },
+      { id: "#cap-04 .cap-inner", start: 1.7, dur: 0.58 },
+      { id: "#cap-05 .cap-inner", start: 2.28, dur: 1.225 },
+      { id: "#cap-06 .cap-inner", start: 3.78, dur: 0.62 },
+      { id: "#cap-07 .cap-inner", start: 4.66, dur: 0.577 },
+      { id: "#cap-08 .cap-inner", start: 5.54, dur: 0.56 },
+      { id: "#cap-09 .cap-inner", start: 6.1, dur: 0.78 },
+      { id: "#cap-10 .cap-inner", start: 6.88, dur: 0.582 },
+      { id: "#cap-11 .cap-inner", start: 7.7, dur: 0.667 },
+      { id: "#cap-12 .cap-inner", start: 8.44, dur: 0.8 },
+      { id: "#cap-13 .cap-inner", start: 9.24, dur: 0.7 },
+      { id: "#cap-14 .cap-inner", start: 9.94, dur: 1.033 },
+      { id: "#cap-15 .cap-inner", start: 11.24, dur: 0.595 },
+      { id: "#cap-16 .cap-inner", start: 12.059, dur: 0.681 },
+      { id: "#cap-17 .cap-inner", start: 12.98, dur: 0.973 },
+      { id: "#cap-18 .cap-inner", start: 14.2, dur: 0.78 },
+      { id: "#cap-19 .cap-inner", start: 14.98, dur: 0.8 },
+    ];
+
+    caps.forEach((c) => {
+      if (c.instant) {
+        // Bloque 1 empieza en t=0.00: visible al instante en Frame 0
+        tl.fromTo(
+          c.id,
+          { opacity: 1, scale: 1 },
+          { opacity: 1, scale: 1, duration: 0.24 },
+          c.start
+        );
+      } else {
+        tl.fromTo(
+          c.id,
+          { opacity: 0.6, scale: 0.94, y: 6 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.08, ease: "power3.out" },
+          c.start
+        );
+      }
+      // Salida limpia justo antes del final del clip
+      if (c.dur > 0.22) {
+        tl.to(
+          c.id,
+          { opacity: 0, duration: 0.06, ease: "power2.in" },
+          c.start + c.dur - 0.07
+        );
+      }
+    });
+
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

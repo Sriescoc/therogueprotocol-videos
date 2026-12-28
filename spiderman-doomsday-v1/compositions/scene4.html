@@ -1,0 +1,388 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Barlow Condensed';
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src: url('assets/fonts/barlow-condensed-normal-900-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Barlow Condensed';
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src: url('assets/fonts/barlow-condensed-normal-900-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 600;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-600-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 600;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-600-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-700-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-700-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 42% 36%, #132227 0%, #0E151D 52%, #0B0F14 100%);
+    }
+
+    .s4-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    .s4-portal-layer {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 450px 585px;
+    }
+
+    .s4-kicker-pos {
+      position: absolute;
+      left: 120px;
+      top: 306px;
+      width: 660px;
+      text-align: center;
+    }
+
+    .s4-kicker {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 600;
+      font-size: 28px;
+      letter-spacing: 0.18em;
+      color: #9AA8BA;
+      text-transform: uppercase;
+    }
+
+    .s4-title-pos {
+      position: absolute;
+      left: 120px;
+      top: 344px;
+      width: 660px;
+      text-align: center;
+    }
+
+    .s4-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 72px;
+      letter-spacing: 0.04em;
+      color: #F1F5F9;
+      padding-top: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .s4-vector {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 64px;
+      height: 44px;
+      margin-left: -32px;
+      margin-top: -22px;
+      pointer-events: none;
+    }
+
+    .s4-badges-pos {
+      position: absolute;
+      left: 120px;
+      top: 848px;
+      width: 660px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .s4-badge-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 26px;
+      background: #E54353;
+      color: #0B0F14;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    }
+
+    .s4-badge-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 24px;
+      background: #141C26;
+      border: 3px solid #2FA37A;
+      color: #2FA37A;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .s4-badge-icon {
+      width: 12px;
+      height: 12px;
+      background: #0B0F14;
+      transform: rotate(45deg);
+    }
+
+    .s4-badge-icon-teal {
+      width: 12px;
+      height: 12px;
+      background: #2FA37A;
+      transform: rotate(45deg);
+    }
+
+    .s4-arc-draw {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene4" data-width="1080" data-height="1920">
+    <!-- Retícula arquitectónica -->
+    <svg class="s4-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <pattern id="s4Grid" width="72" height="72" patternUnits="userSpaceOnUse">
+          <path d="M 72 0 L 0 0 0 72" fill="none" stroke="#2FA37A" stroke-opacity="0.06" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#s4Grid)" />
+      <line x1="92" y1="270" x2="92" y2="1280" stroke="#9AA8BA" stroke-opacity="0.22" stroke-width="2" />
+      <rect x="86" y="420" width="12" height="48" fill="#2FA37A" />
+      <rect x="86" y="848" width="12" height="44" fill="#E54353" />
+    </svg>
+
+    <!-- Tres rombos concéntricos (portales geométricos #2FA37A) -->
+    <div id="s4-portal-outer" class="s4-portal-layer" data-layout-ignore>
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920">
+        <polygon points="450,335 700,585 450,835 200,585" fill="#2FA37A" fill-opacity="0.04" stroke="#2FA37A" stroke-opacity="0.45" stroke-width="4" />
+        <polygon points="450,350 685,585 450,820 215,585" fill="none" stroke="#2FA37A" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="16 14" />
+      </svg>
+    </div>
+    <div id="s4-portal-mid" class="s4-portal-layer" data-layout-ignore>
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920">
+        <polygon points="450,398 637,585 450,772 263,585" fill="#2FA37A" fill-opacity="0.07" stroke="#2FA37A" stroke-opacity="0.72" stroke-width="5" />
+      </svg>
+    </div>
+    <div id="s4-portal-inner" class="s4-portal-layer" data-layout-ignore>
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920">
+        <polygon points="450,462 573,585 450,708 327,585" fill="#141C26" fill-opacity="0.82" stroke="#F4C95D" stroke-opacity="0.78" stroke-width="3.5" />
+      </svg>
+    </div>
+
+    <!-- Arco parabólico punteado (#E54353) cruzando los portales -->
+    <svg class="s4-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path
+        id="s4-arc"
+        class="s4-arc-draw"
+        pathLength="100"
+        d="M 130 760 Q 450 320 770 700"
+        fill="none"
+        stroke="#E54353"
+        stroke-width="6"
+        stroke-linecap="round"
+      />
+      <!-- Estela punteada paralela -->
+      <path
+        id="s4-arc-dots"
+        d="M 130 760 Q 450 320 770 700"
+        fill="none"
+        stroke="#F1F5F9"
+        stroke-opacity="0.55"
+        stroke-width="2.5"
+        stroke-dasharray="4 14"
+        stroke-linecap="round"
+      />
+      <!-- Nodos de entrada / salida del portal -->
+      <circle cx="130" cy="760" r="9" fill="#E54353" />
+      <circle cx="770" cy="700" r="9" fill="#2FA37A" />
+    </svg>
+
+    <!-- Tres siluetas / vectores abstractos en estela parabólica -->
+    <div id="s4-vec-3" class="s4-vector" data-layout-ignore>
+      <svg viewBox="0 0 64 44" width="64" height="44" opacity="0.45">
+        <polygon points="4,22 24,8 56,22 24,36 32,22" fill="#2FA37A" />
+      </svg>
+    </div>
+    <div id="s4-vec-2" class="s4-vector" data-layout-ignore>
+      <svg viewBox="0 0 64 44" width="64" height="44" opacity="0.72">
+        <polygon points="4,22 26,6 60,22 26,38 34,22" fill="#E54353" />
+      </svg>
+    </div>
+    <div id="s4-vec-1" class="s4-vector" data-layout-ignore>
+      <svg viewBox="0 0 64 44" width="64" height="44">
+        <polygon points="0,22 26,4 64,22 26,40 34,22" fill="#F1F5F9" />
+        <polygon points="22,12 52,22 22,32 28,22" fill="#E54353" />
+      </svg>
+    </div>
+
+    <div id="s4-kicker" class="s4-kicker-pos">
+      <div class="s4-kicker">VENTAJA TÁCTICA</div>
+    </div>
+
+    <div id="s4-title" class="s4-title-pos">
+      <div class="s4-title">ENTRE REALIDADES</div>
+    </div>
+
+    <!-- Badges AGILIDAD y MULTIVERSO (zona segura inferior-media, y=848..918, x:120..780) -->
+    <div class="s4-badges-pos">
+      <div id="s4-badge-agilidad" class="s4-badge-primary">
+        <span class="s4-badge-icon"></span>
+        <span>AGILIDAD</span>
+      </div>
+      <div id="s4-badge-multiverso" class="s4-badge-secondary">
+        <span class="s4-badge-icon-teal"></span>
+        <span>MULTIVERSO</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Cabecera
+    tl.fromTo(
+      "#s4-kicker",
+      { opacity: 0, y: -12 },
+      { opacity: 1, y: 0, duration: 0.28, ease: "expo.out" },
+      0.04
+    );
+    tl.fromTo(
+      "#s4-title",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "expo.out" },
+      0.1
+    );
+
+    // Tres rombos concéntricos escalándose en profundidad (finito)
+    tl.fromTo(
+      "#s4-portal-outer",
+      { scale: 0.42, opacity: 0, rotation: -10 },
+      { scale: 1.06, opacity: 1, rotation: 0, duration: 1.8, ease: "expo.out" },
+      0
+    );
+    tl.to("#s4-portal-outer", { scale: 1.12, rotation: 4, duration: 1.45, ease: "power1.inOut" }, 1.8);
+
+    tl.fromTo(
+      "#s4-portal-mid",
+      { scale: 0.35, opacity: 0, rotation: 12 },
+      { scale: 1.02, opacity: 1, rotation: 0, duration: 1.6, ease: "expo.out" },
+      0.16
+    );
+    tl.to("#s4-portal-mid", { scale: 1.14, rotation: -6, duration: 1.4, ease: "power1.inOut" }, 1.76);
+
+    tl.fromTo(
+      "#s4-portal-inner",
+      { scale: 0.28, opacity: 0 },
+      { scale: 1.0, opacity: 1, duration: 1.35, ease: "back.out(1.2)" },
+      0.3
+    );
+    tl.to("#s4-portal-inner", { scale: 1.16, duration: 1.5, ease: "power1.inOut" }, 1.65);
+
+    // Dibujar el arco parabólico punteado
+    tl.to("#s4-arc", { strokeDashoffset: 0, autoRound: false, duration: 1.15, ease: "power2.out" }, 0.32);
+    tl.fromTo("#s4-arc-dots", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.45);
+
+    // Función determinista para mover los 3 vectores en arco parabólico exacto
+    function animateParabolic(sel, startAt, dur) {
+      const s = dur / 4;
+      tl.set(sel, { x: 130, y: 760, rotation: -54, opacity: 0 }, 0);
+      tl.fromTo(
+        sel,
+        { x: 130, y: 760, rotation: -54, opacity: 0 },
+        { x: 290, y: 591, rotation: -39, opacity: 1, duration: s, ease: "none" },
+        startAt
+      );
+      tl.to(sel, { x: 450, y: 525, rotation: -5, duration: s, ease: "none" }, startAt + s);
+      tl.to(sel, { x: 610, y: 561, rotation: 41, duration: s, ease: "none" }, startAt + s * 2);
+      tl.to(sel, { x: 770, y: 700, rotation: 50, opacity: 0.15, duration: s, ease: "none" }, startAt + s * 3);
+    }
+
+    // Primera ola de vectores cruzando el portal (sincronizado con "suma agilidad")
+    animateParabolic("#s4-vec-1", 0.72, 1.48);
+    animateParabolic("#s4-vec-2", 0.88, 1.48);
+    animateParabolic("#s4-vec-3", 1.04, 1.48);
+
+    // Badges sincronizados con voz:
+    // "agilidad" -> global 8.80 s = local 1.18 s
+    tl.fromTo(
+      "#s4-badge-agilidad",
+      { opacity: 0, y: 18, scale: 0.88 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.4)" },
+      1.16
+    );
+    // "entre realidades" -> global 9.94 s = local 2.32 s
+    tl.fromTo(
+      "#s4-badge-multiverso",
+      { opacity: 0, y: 18, scale: 0.88 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.4)" },
+      2.28
+    );
+
+    // Pulso breve de los portales al aparecer "MULTIVERSO"
+    tl.to("#s4-portal-mid", { scale: 1.24, duration: 0.22, ease: "power4.out" }, 2.28);
+    tl.to("#s4-portal-mid", { scale: 1.14, duration: 0.45, ease: "expo.out" }, 2.5);
+
+    // Salida limpia (3.30 -> 3.48 s)
+    tl.to(
+      [
+        "#s4-kicker",
+        "#s4-title",
+        "#s4-badge-agilidad",
+        "#s4-badge-multiverso",
+        "#s4-portal-outer",
+        "#s4-portal-mid",
+        "#s4-portal-inner",
+        "#s4-arc",
+        "#s4-arc-dots",
+        "#s4-vec-1",
+        "#s4-vec-2",
+        "#s4-vec-3",
+      ],
+      { opacity: 0, duration: 0.18, ease: "power3.in" },
+      3.3
+    );
+
+    window.__timelines["scene4"] = tl;
+  </script>
+</template>

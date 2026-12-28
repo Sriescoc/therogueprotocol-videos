@@ -1,0 +1,316 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Barlow Condensed';
+      font-style: italic;
+      font-weight: 900;
+      font-display: block;
+      src: url('assets/fonts/barlow-condensed-italic-900-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Barlow Condensed';
+      font-style: italic;
+      font-weight: 900;
+      font-display: block;
+      src: url('assets/fonts/barlow-condensed-italic-900-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 600;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-600-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 600;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-600-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-700-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-700-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 42% 38%, #16222E 0%, #0E141C 56%, #0B0F14 100%);
+    }
+
+    .s6-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    /* Todo el bloque de CTA vive estrictamente arriba de y=960 (libre de subtítulos y=1030..1225) */
+    .s6-icon-wrap {
+      position: absolute;
+      left: 360px;
+      top: 312px;
+      width: 180px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+    }
+
+    .s6-question-pos {
+      position: absolute;
+      left: 120px;
+      top: 516px;
+      width: 660px;
+      text-align: center;
+    }
+
+    .s6-question {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 92px;
+      line-height: 0.96;
+      letter-spacing: 0.01em;
+      color: #F1F5F9;
+      padding-top: 0.14em;
+      padding-bottom: 0.04em;
+      text-shadow: 0 10px 30px rgba(11, 15, 20, 0.7);
+    }
+
+    .s6-question-accent {
+      color: #F4C95D;
+    }
+
+    .s6-cta-pos {
+      position: absolute;
+      left: 120px;
+      top: 726px;
+      width: 660px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .s6-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 16px 40px;
+      background: #E54353;
+      color: #0B0F14;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+      box-shadow: 0 16px 38px rgba(11, 15, 20, 0.72);
+    }
+
+    .s6-cta-diamond {
+      width: 12px;
+      height: 12px;
+      background: #0B0F14;
+      transform: rotate(45deg);
+    }
+
+    .s6-handle-pos {
+      position: absolute;
+      left: 120px;
+      top: 838px;
+      width: 660px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .s6-handle-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 36px;
+      background: #141C26;
+      border: 3px solid #2FA37A;
+      border-radius: 999px;
+      color: #F1F5F9;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      letter-spacing: 0.04em;
+      box-shadow: 0 14px 32px rgba(11, 15, 20, 0.65);
+    }
+
+    .s6-handle-at {
+      color: #2FA37A;
+      margin-right: 2px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene6" data-width="1080" data-height="1920">
+    <!-- Retícula geométrica sutil y marco editorial -->
+    <svg class="s6-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <pattern id="s6Grid" width="72" height="72" patternUnits="userSpaceOnUse">
+          <path d="M 72 0 L 0 0 0 72" fill="none" stroke="#9AA8BA" stroke-opacity="0.05" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#s6Grid)" />
+      <line x1="92" y1="270" x2="92" y2="1280" stroke="#9AA8BA" stroke-opacity="0.24" stroke-width="2" />
+      <rect x="86" y="726" width="12" height="48" fill="#E54353" />
+      <rect x="86" y="838" width="12" height="48" fill="#2FA37A" />
+      <!-- Anillo exterior de respiración sutil durante el hold -->
+      <circle
+        id="s6-halo"
+        cx="450"
+        cy="402"
+        r="128"
+        fill="none"
+        stroke="#2FA37A"
+        stroke-opacity="0.34"
+        stroke-width="2.5"
+        stroke-dasharray="22 14"
+      />
+    </svg>
+
+    <!-- Anillo central mutado a ícono SVG de globo de comentario con 3 puntos en pulso finito -->
+    <div id="s6-icon-wrap" class="s6-icon-wrap">
+      <svg viewBox="0 0 180 180" width="180" height="180">
+        <!-- Anillo de borde que hereda la forma circular -->
+        <circle cx="90" cy="90" r="82" fill="#141C26" stroke="#F4C95D" stroke-width="4" />
+        <!-- Globo de comentario -->
+        <path
+          d="M 48 64 C 48 54, 56 48, 66 48 L 114 48 C 124 48, 132 54, 132 64 L 132 98 C 132 108, 124 114, 114 114 L 84 114 L 62 132 L 66 114 C 56 114, 48 108, 48 98 Z"
+          fill="#0B0F14"
+          stroke="#2FA37A"
+          stroke-width="4.5"
+          stroke-linejoin="round"
+        />
+        <!-- Tres puntos animados en pulso finito -->
+        <circle id="s6-dot-1" cx="72" cy="82" r="7.5" fill="#F4C95D" />
+        <circle id="s6-dot-2" cx="90" cy="82" r="7.5" fill="#E54353" />
+        <circle id="s6-dot-3" cx="108" cy="82" r="7.5" fill="#2FA37A" />
+      </svg>
+    </div>
+
+    <!-- Pregunta breve (y=516..705) -->
+    <div id="s6-question" class="s6-question-pos">
+      <div class="s6-question">
+        ¿LO QUIERES<br /><span class="s6-question-accent">DE VUELTA?</span>
+      </div>
+    </div>
+
+    <!-- Botón/píldora COMENTA · SIGUE (#E54353 fondo, #0B0F14 texto -> contraste 4.8:1) -->
+    <div id="s6-cta" class="s6-cta-pos">
+      <div class="s6-cta-pill">
+        <span>COMENTA</span>
+        <span class="s6-cta-diamond"></span>
+        <span>SIGUE</span>
+      </div>
+    </div>
+
+    <!-- Handle @therogueprotocol en Chakra Petch 700 (y=838..920, libre de subtítulos en y=1030) -->
+    <div id="s6-handle" class="s6-handle-pos">
+      <div id="s6-handle-pill" class="s6-handle-pill">
+        <span class="s6-handle-at">@</span><span>therogueprotocol</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Entrada inmediata del globo de comentario mutando desde el anillo
+    tl.fromTo(
+      "#s6-icon-wrap",
+      { opacity: 0, scale: 1.32 },
+      { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(1.3)" },
+      0
+    );
+
+    // Rotación lenta y respiración sutil del halo (finita, sin repeat: -1)
+    tl.fromTo(
+      "#s6-halo",
+      { rotation: 0, scale: 0.92, transformOrigin: "450px 402px", opacity: 0.25 },
+      { rotation: 75, scale: 1.04, opacity: 0.55, duration: 2.8, ease: "power2.inOut" },
+      0
+    );
+    tl.to(
+      "#s6-halo",
+      { rotation: 130, scale: 0.96, opacity: 0.3, duration: 2.24, ease: "power2.inOut" },
+      2.8
+    );
+
+    // Tres pulsos secuenciales finitos de los 3 puntos dentro del globo de comentario (cero repeat: -1)
+    const pulseStarts = [0.25, 1.55, 2.9, 4.1];
+    pulseStarts.forEach((t0) => {
+      ["#s6-dot-1", "#s6-dot-2", "#s6-dot-3"].forEach((dot, idx) => {
+        const dStart = t0 + idx * 0.14;
+        tl.fromTo(
+          dot,
+          { scale: 1, y: 0, transformOrigin: "center center" },
+          { scale: 1.38, y: -5, duration: 0.18, ease: "power2.out" },
+          dStart
+        );
+        tl.to(dot, { scale: 1, y: 0, duration: 0.22, ease: "power2.in" }, dStart + 0.18);
+      });
+    });
+
+    // Pregunta "¿LO QUIERES DE VUELTA?" (global 12.98 s = local 0.08 s)
+    tl.fromTo(
+      "#s6-question",
+      { opacity: 0, y: 20, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "expo.out" },
+      0.08
+    );
+
+    // Píldora "COMENTA · SIGUE" (global 14.20 s = local 1.30 s)
+    tl.fromTo(
+      "#s6-cta",
+      { opacity: 0, y: 18, scale: 0.9 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.4)" },
+      1.3
+    );
+
+    // Handle "@therogueprotocol" (global 14.98 s = local 2.08 s)
+    tl.fromTo(
+      "#s6-handle",
+      { opacity: 0, y: 16, scale: 0.94 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "expo.out" },
+      2.08
+    );
+
+    // Hold legible limpio durante los últimos 2.2 s (global 15.78 -> 18.00 s = local 2.88 -> 5.10 s)
+    // Sutil respiración del borde de la píldora del handle (finita, termina en 5.06 s)
+    tl.to(
+      "#s6-handle-pill",
+      { borderColor: "#F4C95D", duration: 1.0, ease: "power1.inOut" },
+      2.92
+    );
+    tl.to(
+      "#s6-handle-pill",
+      { borderColor: "#2FA37A", duration: 1.12, ease: "power1.inOut" },
+      3.92
+    );
+
+    window.__timelines["scene6"] = tl;
+  </script>
+</template>

@@ -1,0 +1,249 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Barlow Condensed';
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src: url('assets/fonts/barlow-condensed-normal-900-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Barlow Condensed';
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src: url('assets/fonts/barlow-condensed-normal-900-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 600;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-600-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 600;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-600-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-700-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Chakra Petch';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/chakra-petch-normal-700-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    /* Limpieza total de ruido visual: fondo tranquilo #0B0F14 */
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 42% 35%, #12171E 0%, #0B0F14 68%);
+    }
+
+    .s3-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    .s3-rings-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 450px 640px;
+    }
+
+    .s3-kicker-pos {
+      position: absolute;
+      left: 120px;
+      top: 320px;
+      width: 660px;
+      text-align: center;
+    }
+
+    .s3-kicker {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 600;
+      font-size: 28px;
+      letter-spacing: 0.2em;
+      color: #9AA8BA;
+      text-transform: uppercase;
+    }
+
+    .s3-title-pos {
+      position: absolute;
+      left: 120px;
+      top: 372px;
+      width: 660px;
+      text-align: center;
+    }
+
+    .s3-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 142px;
+      line-height: 0.96;
+      letter-spacing: 0.04em;
+      color: #E54353;
+      padding-top: 0.14em;
+      text-shadow: 0 10px 30px rgba(11, 15, 20, 0.72);
+    }
+
+    .s3-sub-pos {
+      position: absolute;
+      left: 120px;
+      top: 800px;
+      width: 660px;
+      text-align: center;
+    }
+
+    .s3-sub {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.2em;
+      color: #F1F5F9;
+      text-transform: uppercase;
+    }
+
+    .s3-ecg-path {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene3" data-width="1080" data-height="1920">
+    <!-- Hilo vertical tenso SVG -->
+    <svg class="s3-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+      <line id="s3-thread" x1="450" y1="0" x2="450" y2="1920" stroke="#9AA8BA" stroke-opacity="0.32" stroke-width="2" />
+      <circle id="s3-thread-node" cx="450" cy="640" r="7" fill="#E54353" />
+    </svg>
+
+    <!-- Anillos concéntricos respirando lento -->
+    <div id="s3-rings" class="s3-rings-wrap" data-layout-ignore>
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920">
+        <circle cx="450" cy="640" r="118" fill="none" stroke="#E54353" stroke-opacity="0.45" stroke-width="2.5" />
+        <circle cx="450" cy="640" r="196" fill="none" stroke="#E54353" stroke-opacity="0.24" stroke-width="2" />
+        <circle cx="450" cy="640" r="276" fill="none" stroke="#9AA8BA" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="14 14" />
+      </svg>
+    </div>
+
+    <!-- Línea de pulso cardíaco (ECG) con pausa breve -->
+    <svg class="s3-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path
+        d="M 120 640 L 780 640"
+        fill="none"
+        stroke="#141C26"
+        stroke-width="6"
+      />
+      <path
+        id="s3-ecg"
+        class="s3-ecg-path"
+        pathLength="100"
+        d="M 120 640 L 258 640 L 278 614 L 298 640 L 320 640 L 340 676 L 368 518 L 398 730 L 424 640 L 456 640 L 480 604 L 506 640 L 664 640 L 682 624 L 698 656 L 714 640 L 780 640"
+        fill="none"
+        stroke="#E54353"
+        stroke-width="5.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <div id="s3-kicker" class="s3-kicker-pos">
+      <div class="s3-kicker">PAUSA EMOCIONAL</div>
+    </div>
+
+    <div id="s3-title" class="s3-title-pos">
+      <div class="s3-title">PÉRDIDA</div>
+    </div>
+
+    <div id="s3-sub" class="s3-sub-pos">
+      <div class="s3-sub">PESO EMOCIONAL</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Entrada serena y limpia
+    tl.fromTo(
+      "#s3-kicker",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "power2.out" },
+      0.06
+    );
+    tl.fromTo(
+      "#s3-title",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" },
+      0.12
+    );
+
+    // Anillos concéntricos respirando lento (finito)
+    tl.fromTo(
+      "#s3-rings",
+      { scale: 0.92, opacity: 0.4 },
+      { scale: 1.04, opacity: 1, duration: 1.08, ease: "power2.inOut" },
+      0
+    );
+    tl.to(
+      "#s3-rings",
+      { scale: 0.98, opacity: 0.72, duration: 0.96, ease: "power2.inOut" },
+      1.08
+    );
+
+    // ECG con draw-on y pausa breve en medio (pathLength="100")
+    tl.to("#s3-ecg", { strokeDashoffset: 42, autoRound: false, duration: 0.88, ease: "power2.out" }, 0.08);
+    // Pausa emocional (0.96 -> 1.24 s)
+    tl.to("#s3-ecg", { strokeDashoffset: 0, autoRound: false, duration: 0.64, ease: "power2.inOut" }, 1.24);
+
+    // Pulso discreto en el nodo del hilo cuando pasa el QRS
+    tl.fromTo(
+      "#s3-thread-node",
+      { scale: 1, transformOrigin: "450px 640px", opacity: 0.7 },
+      { scale: 1.9, opacity: 1, duration: 0.16, ease: "power4.out" },
+      0.56
+    );
+    tl.to(
+      "#s3-thread-node",
+      { scale: 1, opacity: 0.8, duration: 0.4, ease: "power2.out" },
+      0.72
+    );
+
+    // Subtítulo visual "PESO EMOCIONAL" sincronizado con voz (global ~6.45 s = local 1.03 s)
+    tl.fromTo(
+      "#s3-sub",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.36, ease: "expo.out" },
+      1.0
+    );
+
+    // Salida suave (2.00 -> 2.18 s)
+    tl.to(
+      ["#s3-kicker", "#s3-title", "#s3-sub", "#s3-rings", "#s3-ecg", "#s3-thread", "#s3-thread-node"],
+      { opacity: 0, duration: 0.18, ease: "power2.in" },
+      2.0
+    );
+
+    window.__timelines["scene3"] = tl;
+  </script>
+</template>
